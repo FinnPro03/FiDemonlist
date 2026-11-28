@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -279,10 +280,14 @@
 <body>
 
 <header>
-    <h1>FiDemonlist</h1>
+    <h1 id="listTitle">FiDemonlist</h1>
     <p>Geometry Dash Demonlist by FinnPro03 on GitHub.</p>
 
     <div class="header-buttons">
+        <button class="header-button" id="listSwitchButton">
+            Pointercrate
+        </button>
+
         <button class="header-button" id="timeTravelButton">
             Time Travel
         </button>
@@ -295,15 +300,13 @@
 
 <div class="container">
 
-    <!-- MAIN DEMONLIST SECTION -->
-
     <div id="mainSection">
 
         <div class="panel" id="timeTravelPanel">
             <h2>Time Travel</h2>
 
             <p class="panel-description">
-                Choose a date to see the FiDemonlist from that date.
+                Choose a date to see the demonlist from that date.
             </p>
 
             <div class="panel-buttons">
@@ -340,8 +343,6 @@
 
     </div>
 
-    <!-- UPCOMING LEVELS SECTION -->
-
     <div id="upcomingSection" style="display: none;">
 
         <button class="back-button" id="goBackButton">
@@ -375,9 +376,6 @@
 
 /* =====================================================
    DEMON DATABASE
-
-   Keep your existing main-list database here.
-   All original entries are preserved below.
 ===================================================== */
 
 const demons = [
@@ -494,7 +492,7 @@ const demons = [
         verification: "2024-11-02",
         image: "Ashley Wave Trials.jpeg"
     },
-     {
+    {
         name: "KILLSTEALER",
         createdBy: "Rynoxious and Asterion",
         verifiedBy: "kloone",
@@ -515,7 +513,7 @@ const demons = [
         verification: "2025-11-10",
         image: "Subsuming Vortex.jpeg"
     },
-     {
+    {
         name: "Ultra Paracosm",
         createdBy: "Renn241 and declanlc",
         verifiedBy: "Wity",
@@ -669,7 +667,7 @@ const demons = [
         verification: "2024-12-29",
         image: "Subterminal Point.jpeg"
     },
-     {
+    {
         name: "KOCMOC",
         createdBy: "Vernam",
         verifiedBy: "Zoink",
@@ -886,7 +884,7 @@ const demons = [
         verification: "2025-08-29",
         image: "BRITNEY NO SCLEARS.jpeg"
     },
-      {
+    {
         name: "Stellar Night",
         createdBy: "icedcave",
         verifiedBy: "Tuggy",
@@ -900,28 +898,28 @@ const demons = [
         verification: "2025-02-09",
         image: "Gaggatrondra.jpeg"
     },
-     {
+    {
         name: "Sevvend Clubstep",
         createdBy: "IMINAY",
         verifiedBy: "Vorten",
         verification: "2025-06-04",
         image: "Sevvend Clubstep.jpeg"
     },
-     {
+    {
         name: "Edge of Destiny",
         createdBy: "CDMusic",
         verifiedBy: "polterghast",
         verification: "2023-03-09",
         image: "Edge of Destiny.jpeg"
     },
-     {
+    {
         name: "Losing Your Mind",
         createdBy: "GDgalaxygaming",
         verifiedBy: "Laysah",
         verification: "2026-05-02",
         image: "Losing Your Mind.jpeg"
     },
-     {
+    {
         name: "Haunted Ship",
         createdBy: "awesomeme360",
         verifiedBy: "Gnamolor",
@@ -942,7 +940,7 @@ const demons = [
         verification: "2023-04-29",
         image: "Solar Flare.jpeg"
     },
-     {
+    {
         name: "The Catacombs",
         createdBy: "Cersia and Snap",
         verifiedBy: "Slithium",
@@ -956,7 +954,7 @@ const demons = [
         verification: "2022-11-26",
         image: "LIMBO.jpeg"
     },
-     {
+    {
         name: "Codependence",
         createdBy: "TCTeam",
         verifiedBy: "Pukklez",
@@ -977,7 +975,6 @@ const demons = [
         verification: "2023-09-26",
         image: "Belladonna.jpeg"
     },
-
 
     /* HISTORICAL DEMONS */
 
@@ -1215,7 +1212,7 @@ const demons = [
         historical: true,
         image: "Old Cataclysm.jpeg"
     },
-     {
+    {
         name: "Nerfed The Ultimate Phase",
         createdBy: "Andromeda",
         verifiedBy: "Andromeda",
@@ -1226,9 +1223,8 @@ const demons = [
     }
 ];
 
-
 /* =====================================================
-   CURRENT MASTER ORDER
+   FIDEMONLIST ORDER
 ===================================================== */
 
 const masterOrder = [
@@ -1319,6 +1315,97 @@ const masterOrder = [
     "Belladonna"
 ];
 
+/* =====================================================
+   POINTERCRATE ORDER
+===================================================== */
+
+const pointercrateOrder = [
+    "GRIEF",
+    "Artemis 13",
+    "Society",
+    "Thinking Space II",
+    "Amethyst",
+    "Flamewall",
+    "Tidal Wave",
+    "Green Bullet",
+    "ORBIT",
+    "Antarctic Lights",
+    "Nullscapes",
+    "Quanteuse Processing",
+    "BOOBAWAMBA",
+    "The Bloop",
+    "Every End",
+    "Ashley Wave Trials",
+    "Silent Clubstep",
+    "Ultra Paracosm",
+    "Penumbral",
+    "Andromeda",
+    "KILLSTEALER",
+    "Subsuming Vortex",
+    "Anathema",
+    "Defeated Circles",
+    "Avernus",
+    "FOREST OF SPIKES",
+    "Acheron",
+    "METROPOLIS",
+    "Spectre",
+    "Menace",
+    "Abyss of Darkness",
+    "Tunnel of Despair",
+    "Kyouki",
+    "Sacrifice",
+    "Based After Based",
+    "Cognitohazard",
+    "The Lightning Rod",
+    "Maniacal Chains",
+    "Slaughterhouse",
+    "Subterminal Point",
+    "KOCMOC",
+    "BEING HOME",
+    "Deimos",
+    "CHIL",
+    "Zorin",
+    "Prismline",
+    "Sakupen Circles",
+    "The Salt Factory",
+    "Master of Puppets",
+    "Silentlocked",
+    "Eyes in the Water",
+    "CONVULSION",
+    "Snowbound",
+    "Firework",
+    "Through The Gates",
+    "Apocalyptic Trilogy",
+    "Pinnacle of Life",
+    "KOSETSU",
+    "BLAZEIT",
+    "Voltage",
+    "NOMAD",
+    "NervHell",
+    "Loops of Fury",
+    "Fracture",
+    "Poocubed",
+    "Calibrate",
+    "Minusdry",
+    "Deadlier Clubstep",
+    "The Hallucination",
+    "COMBUSTION",
+    "Saul Goodman",
+    "BRITNEY NO SCLEARS",
+    "Stellar Night",
+    "Gaggatrondra",
+    "Sevvend Clubstep",
+    "Edge of Destiny",
+    "Losing Your Mind",
+    "Haunted Ship",
+    "The Plunge",
+    "Solar Flare",
+    "The Catacombs",
+    "LIMBO",
+    "Codependence",
+    "Collapse",
+    "Belladonna"
+];
 
 /* =====================================================
    HISTORICAL ORDER
@@ -1354,7 +1441,6 @@ const historicalOrder = [
     "Nerfed The Ultimate Phase"
 ];
 
-
 /* =====================================================
    UPCOMING LEVELS DATABASE
 ===================================================== */
@@ -1367,14 +1453,14 @@ const upcomingLevels = [
         estimateRank: "#9",
         image: "IT MEANS EVERYTHING.jpeg"
     },
-     {
+    {
         name: "Labyrinth",
         createdBy: "SyQual",
         verifier: "GGonop",
         estimateRank: "#10",
         image: "Labyrinth.jpeg"
     },
-   {
+    {
         name: "Lesopowal",
         createdBy: "Inex",
         verifier: "Bacon",
@@ -1409,9 +1495,17 @@ const upcomingLevels = [
         estimateRank: "#25",
         image: "Aquamarine.jpeg"
     }
-    
 ];
 
+/* =====================================================
+   ACTIVE LIST SETTINGS
+===================================================== */
+
+// FiDemonlist is selected by default.
+let currentList = "fidemonlist";
+
+// Remember the currently selected date when switching lists.
+let currentDate = "";
 
 /* =====================================================
    TIME AGO
@@ -1456,7 +1550,6 @@ function getTimeAgo(date, selectedDate) {
     return "Today";
 }
 
-
 /* =====================================================
    DEMON EXISTS
 ===================================================== */
@@ -1473,13 +1566,16 @@ function demonExists(demon, selectedDate) {
     return true;
 }
 
-
 /* =====================================================
    GET AVAILABLE DEMONS
 ===================================================== */
 
 function getAvailableDemons(selectedDate) {
-    const currentDemons = masterOrder
+    const activeOrder = currentList === "pointercrate"
+        ? pointercrateOrder
+        : masterOrder;
+
+    const currentDemons = activeOrder
         .map(function(name) {
             return demons.find(function(demon) {
                 return demon.name === name;
@@ -1508,7 +1604,6 @@ function getAvailableDemons(selectedDate) {
         ...historicalDemons
     ];
 }
-
 
 /* =====================================================
    RENDER MAIN LIST
@@ -1575,7 +1670,6 @@ function renderList(selectedDate) {
     applyMainSearch();
 }
 
-
 /* =====================================================
    IMAGE PLACEHOLDER
 ===================================================== */
@@ -1588,7 +1682,6 @@ function createPlaceholder(message) {
 
     return placeholder;
 }
-
 
 /* =====================================================
    RENDER UPCOMING LEVELS
@@ -1603,7 +1696,7 @@ function renderUpcomingLevels() {
     noLevels.style.display =
         upcomingLevels.length === 0 ? "block" : "none";
 
-    upcomingLevels.forEach(function(level, index) {
+    upcomingLevels.forEach(function(level) {
         const card = document.createElement("div");
 
         card.className = "demon";
@@ -1631,8 +1724,6 @@ function renderUpcomingLevels() {
 
         imageContainer.appendChild(image);
 
-        // If the image was replaced because it was missing,
-        // keep the placeholder inside the image container.
         if (!level.image) {
             imageContainer.innerHTML = "";
             imageContainer.appendChild(
@@ -1671,7 +1762,6 @@ function renderUpcomingLevels() {
     applyUpcomingSearch();
 }
 
-
 /* =====================================================
    DATE SETTINGS
 ===================================================== */
@@ -1692,6 +1782,7 @@ datePicker.min = firstDate;
 datePicker.max = todayString;
 datePicker.value = todayString;
 
+currentDate = todayString;
 
 /* =====================================================
    SECTION NAVIGATION
@@ -1709,14 +1800,20 @@ const timeTravelPanel =
 const upcomingLevelsButton =
     document.getElementById("upcomingLevelsButton");
 
+const listSwitchButton =
+    document.getElementById("listSwitchButton");
+
+const listTitle =
+    document.getElementById("listTitle");
+
 const goBackButton =
     document.getElementById("goBackButton");
-
 
 function showMainSection() {
     upcomingSection.style.display = "none";
     mainSection.style.display = "block";
 
+    listSwitchButton.style.display = "";
     upcomingLevelsButton.style.display = "";
     timeTravelButton.style.display = "";
 
@@ -1726,11 +1823,11 @@ function showMainSection() {
     });
 }
 
-
 function showUpcomingSection() {
     mainSection.style.display = "none";
     upcomingSection.style.display = "block";
 
+    listSwitchButton.style.display = "none";
     timeTravelButton.style.display = "none";
     upcomingLevelsButton.style.display = "none";
 
@@ -1742,16 +1839,59 @@ function showUpcomingSection() {
     });
 }
 
-
 upcomingLevelsButton.addEventListener("click", function() {
     showUpcomingSection();
 });
-
 
 goBackButton.addEventListener("click", function() {
     showMainSection();
 });
 
+/* =====================================================
+   SWITCH BETWEEN FIDEMONLIST AND POINTERCRATE
+===================================================== */
+
+function updateListSwitchButton() {
+    if (currentList === "fidemonlist") {
+        listTitle.textContent = "FiDemonlist";
+        listSwitchButton.textContent = "Pointercrate";
+    } else {
+        listTitle.textContent = "Pointercrate";
+        listSwitchButton.textContent = "FiDemonlist";
+    }
+}
+
+listSwitchButton.addEventListener("click", function() {
+    if (currentList === "fidemonlist") {
+        currentList = "pointercrate";
+    } else {
+        currentList = "fidemonlist";
+    }
+
+    updateListSwitchButton();
+
+    // Re-render using the existing selected date.
+    // Time Travel is not reset when switching lists.
+    renderList(currentDate);
+
+    const status = document.getElementById("timeTravelStatus");
+
+    if (currentDate !== todayString) {
+        const date = new Date(currentDate + "T00:00:00");
+
+        const formatted = date.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        });
+
+        status.textContent =
+            "Viewing " +
+            (currentList === "fidemonlist" ? "FiDemonlist" : "Pointercrate") +
+            " from " +
+            formatted;
+    }
+});
 
 /* =====================================================
    TIME TRAVEL PANEL
@@ -1764,12 +1904,13 @@ timeTravelButton.addEventListener("click", function() {
             : "block";
 });
 
-
 /* =====================================================
    TRAVEL
 ===================================================== */
 
 function travelToDate(selectedDate) {
+    currentDate = selectedDate;
+
     renderList(selectedDate);
 
     const status =
@@ -1786,16 +1927,19 @@ function travelToDate(selectedDate) {
             day: "numeric"
         });
 
+        const listName = currentList === "fidemonlist"
+            ? "FiDemonlist"
+            : "Pointercrate";
+
         status.style.display = "block";
         status.textContent =
-            "Viewing the FiDemonlist from " + formatted;
+            "Viewing " + listName + " from " + formatted;
     }
 
     document.getElementById("search").value = "";
 
     applyMainSearch();
 }
-
 
 /* =====================================================
    APPLY DATE
@@ -1807,7 +1951,6 @@ document.getElementById("applyDate").addEventListener("click", function() {
     }
 });
 
-
 /* =====================================================
    TODAY
 ===================================================== */
@@ -1816,7 +1959,6 @@ document.getElementById("returnToday").addEventListener("click", function() {
     datePicker.value = todayString;
     travelToDate(todayString);
 });
-
 
 /* =====================================================
    MAIN LIST SEARCH
@@ -1837,11 +1979,9 @@ function applyMainSearch() {
     });
 }
 
-
 mainSearch.addEventListener("input", function() {
     applyMainSearch();
 });
-
 
 /* =====================================================
    UPCOMING LEVELS SEARCH
@@ -1871,16 +2011,15 @@ function applyUpcomingSearch() {
         visibleCount === 0 ? "block" : "none";
 }
 
-
 upcomingSearch.addEventListener("input", function() {
     applyUpcomingSearch();
 });
-
 
 /* =====================================================
    START
 ===================================================== */
 
+updateListSwitchButton();
 travelToDate(todayString);
 
 </script>
